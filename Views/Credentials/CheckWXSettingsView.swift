@@ -12,7 +12,7 @@ struct CheckWXSettingsView: View {
         NavigationStack {
             Form {
                 Section {
-                    SecureField("API キー", text: $apiKey)
+                    SecureField("ui.checkwx.key.placeholder", text: $apiKey)
                         .focused($isAPIKeyFocused)
                         .textContentType(.password)
                         .autocorrectionDisabled()
@@ -22,23 +22,23 @@ struct CheckWXSettingsView: View {
                         .submitLabel(.done)
                         .onSubmit(save)
                 } header: {
-                    Text("CheckWX API キー")
+                    Text("ui.checkwx.key.section")
                 } footer: {
-                    Text("キーはこの端末の Keychain にのみ保存されます。設定後は、SWIM の状態にかかわらず、入力した各空港の最新 METAR と TAF を取得します。")
+                    Text("ui.checkwx.key.note")
                 }
 
                 Section {
-                    Link("CheckWX で API キーを取得", destination: URL(string: "https://www.checkwxapi.com/")!)
+                    Link("ui.checkwx.key.getLink", destination: URL(string: "https://www.checkwxapi.com/")!)
                 }
 
                 Section {
-                    Button("API キーを保存", action: save)
+                    Button("ui.checkwx.key.save", action: save)
                         .frame(maxWidth: .infinity)
                         .buttonStyle(.glassProminent)
                         .disabled(apiKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
 
                     if model.hasCheckWXAPIKey {
-                        Button("保存済みの API キーを削除", role: .destructive) {
+                        Button("ui.checkwx.key.delete.saved", role: .destructive) {
                             isShowingDeleteConfirmation = true
                         }
                         .frame(maxWidth: .infinity)
@@ -52,29 +52,29 @@ struct CheckWXSettingsView: View {
             .onTapGesture {
                 isAPIKeyFocused = false
             }
-            .navigationTitle("CheckWX")
+            .navigationTitle("ui.checkwx.title")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
 #endif
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button("完了") {
+                    Button("ui.action.done") {
                         dismiss()
                     }
                 }
             }
             .confirmationDialog(
-                "保存済みの CheckWX API キーを削除しますか？",
+                "ui.checkwx.key.confirmDelete",
                 isPresented: $isShowingDeleteConfirmation,
                 titleVisibility: .visible
             ) {
-                Button("API キーを削除", role: .destructive) {
+                Button("ui.checkwx.key.delete", role: .destructive) {
                     if model.deleteCheckWXAPIKey() {
                         apiKey = ""
                         dismiss()
                     }
                 }
-                Button("キャンセル", role: .cancel) {}
+                Button("ui.action.cancel", role: .cancel) {}
             }
         }
     }

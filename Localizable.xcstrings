@@ -1,0 +1,1126 @@
+{
+  "sourceLanguage" : "ja",
+  "strings" : {
+    "error.checkwx.httpStatus" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX との通信に失敗しました（HTTP %lld）。"
+          }
+        }
+      }
+    },
+    "error.checkwx.key.required" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX API キーを入力してください。"
+          }
+        }
+      }
+    },
+    "error.checkwx.keyInvalid" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX API キーが無効です。設定から確認してください。"
+          }
+        }
+      }
+    },
+    "error.checkwx.payloadInvalid" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX の応答が API 仕様と一致しません。"
+          }
+        }
+      }
+    },
+    "error.checkwx.rateLimited" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX API の利用上限に達しました。しばらくしてから再試行してください。"
+          }
+        }
+      }
+    },
+    "error.checkwx.requestInvalid" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX のリクエストを作成できませんでした。"
+          }
+        }
+      }
+    },
+    "error.checkwx.responseInvalid" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX から解釈できない応答を受信しました。"
+          }
+        }
+      }
+    },
+    "error.credentials.required" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "登録メールアドレスとパスワードを入力してください。"
+          }
+        }
+      }
+    },
+    "error.http.status" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "通信に失敗しました（HTTP %lld）。認証情報とネットワークを確認してください。"
+          }
+        }
+      }
+    },
+    "error.keychain.save" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "認証情報を安全に保存できませんでした（%d）。"
+          }
+        }
+      }
+    },
+    "error.request.airportRequired" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ICAO 空港コードを1件以上入力してください。"
+          }
+        }
+      }
+    },
+    "error.request.invalid" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "リクエストを作成できませんでした。"
+          }
+        }
+      }
+    },
+    "error.response.corruptedJSON" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "JSONが破損しています（%@）。"
+          }
+        }
+      }
+    },
+    "error.response.details" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "URL: %@\nContent-Type: %@、%lld bytes\n%@\n%@"
+          }
+        }
+      }
+    },
+    "error.response.errorInfoMissing" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "error_info が空です。"
+          }
+        }
+      }
+    },
+    "error.response.invalid" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "サーバーから解釈できない応答を受信しました。"
+          }
+        }
+      }
+    },
+    "error.response.invalidPayload" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "応答がAPI仕様と一致しません。\n%@"
+          }
+        }
+      }
+    },
+    "error.response.keyMissing" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "キー「%@」がありません（%@）。"
+          }
+        }
+      }
+    },
+    "error.response.none" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "なし"
+          }
+        }
+      }
+    },
+    "error.response.notObject" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "JSON構造: オブジェクトではありません"
+          }
+        }
+      }
+    },
+    "error.response.root" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ルート"
+          }
+        }
+      }
+    },
+    "error.response.structure" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "トップレベルキー: %@\nerror_code: %@\ndata[0]のキー: %@\n認証Cookie: MSMSI/MSMAI取得済み"
+          }
+        }
+      }
+    },
+    "error.response.typeMismatch" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "値の型が異なります（%@）。"
+          }
+        }
+      }
+    },
+    "error.response.unavailable" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "取得不能"
+          }
+        }
+      }
+    },
+    "error.response.unknown" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "不明"
+          }
+        }
+      }
+    },
+    "error.response.valueMissing" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "値がありません（%@）。"
+          }
+        }
+      }
+    },
+    "error.swim.airportLimitExceeded" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "指定できる空港数の上限を超えています。"
+          }
+        }
+      }
+    },
+    "error.swim.airportRequired" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ICAO 空港コードが指定されていません。"
+          }
+        }
+      }
+    },
+    "error.swim.airportUnknown" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "存在しない ICAO 空港コードです：%@"
+          }
+        }
+      }
+    },
+    "error.swim.countInvalid" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "取得件数は 1〜50 で指定してください：%@"
+          }
+        }
+      }
+    },
+    "error.swim.countRequired" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "取得件数が指定されていません。"
+          }
+        }
+      }
+    },
+    "error.swim.loginFailed" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SWIMへのログインに失敗しました。メールアドレスとパスワードを確認してください。"
+          }
+        }
+      }
+    },
+    "error.swim.service" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SWIM エラー %@：%@"
+          }
+        }
+      }
+    },
+    "error.swim.sessionExpired" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SWIMの認証セッションが無効です。認証情報を確認して、もう一度お試しください。"
+          }
+        }
+      }
+    },
+    "error.swim.sessionMissing" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ログイン応答から必要なセッション情報を取得できませんでした。"
+          }
+        }
+      }
+    },
+    "error.swim.unexpected" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SWIM サービスで予期しないエラーが発生しました。"
+          }
+        }
+      }
+    },
+    "export.atis.title" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ ATIS"
+          }
+        }
+      }
+    },
+    "export.fetchedAt" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "取得日時: %@"
+          }
+        }
+      }
+    },
+    "export.results.title" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ATIS取得結果"
+          }
+        }
+      }
+    },
+    "export.weather.title" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ WEATHER"
+          }
+        }
+      }
+    },
+    "ui.action.cancel" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "キャンセル"
+          }
+        }
+      }
+    },
+    "ui.action.done" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "完了"
+          }
+        }
+      }
+    },
+    "ui.action.ok" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "ui.app.subtitle" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SWIM ATIS Request Service"
+          }
+        }
+      }
+    },
+    "ui.appearance.dark" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ダーク"
+          }
+        }
+      }
+    },
+    "ui.appearance.label" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "外観"
+          }
+        }
+      }
+    },
+    "ui.appearance.light" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ライト"
+          }
+        }
+      }
+    },
+    "ui.appearance.system" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "システム設定"
+          }
+        }
+      }
+    },
+    "ui.atis.count" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%lld件"
+          }
+        }
+      }
+    },
+    "ui.atis.count.fetchedAt" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%1$lld件・%2$@ 取得"
+          }
+        }
+      }
+    },
+    "ui.atis.disclosure.collapseHint" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "タップして情報を閉じます"
+          }
+        }
+      }
+    },
+    "ui.atis.disclosure.expandHint" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "タップして情報を表示します"
+          }
+        }
+      }
+    },
+    "ui.atis.empty.message.initial" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Enter one or more four-letter ICAO airport codes."
+          }
+        }
+      }
+    },
+    "ui.atis.empty.message.requested" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "No ATIS is currently available for the requested airports."
+          }
+        }
+      }
+    },
+    "ui.atis.empty.title.initial" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Retrieve ATIS"
+          }
+        }
+      }
+    },
+    "ui.atis.empty.title.requested" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ATIS Not Found"
+          }
+        }
+      }
+    },
+    "ui.atis.informationCode.accessibilityLabel" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ATIS情報コード"
+          }
+        }
+      }
+    },
+    "ui.atis.loading" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ATISを取得中…"
+          }
+        }
+      }
+    },
+    "ui.atis.share.airport.accessibilityLabel" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@のATISを共有"
+          }
+        }
+      }
+    },
+    "ui.atis.share.message.accessibilityLabel" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@のこのATISを共有"
+          }
+        }
+      }
+    },
+    "ui.checkwx.airport.header" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@ METAR / TAF（CheckWX）"
+          }
+        }
+      }
+    },
+    "ui.checkwx.key.confirmDelete" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "保存済みの CheckWX API キーを削除しますか？"
+          }
+        }
+      }
+    },
+    "ui.checkwx.key.delete" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "API キーを削除"
+          }
+        }
+      }
+    },
+    "ui.checkwx.key.delete.saved" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "保存済みの API キーを削除"
+          }
+        }
+      }
+    },
+    "ui.checkwx.key.getLink" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX で API キーを取得"
+          }
+        }
+      }
+    },
+    "ui.checkwx.key.note" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "キーはこの端末の Keychain にのみ保存されます。設定後は、SWIM の状態にかかわらず、入力した各空港の最新 METAR と TAF を取得します。"
+          }
+        }
+      }
+    },
+    "ui.checkwx.key.placeholder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "API キー"
+          }
+        }
+      }
+    },
+    "ui.checkwx.key.save" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "API キーを保存"
+          }
+        }
+      }
+    },
+    "ui.checkwx.key.section" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX API キー"
+          }
+        }
+      }
+    },
+    "ui.checkwx.title" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX"
+          }
+        }
+      }
+    },
+    "ui.credentials.email.placeholder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "登録メールアドレス"
+          }
+        }
+      }
+    },
+    "ui.credentials.keychain.note" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "認証情報はこの端末の Keychain にのみ保存されます。"
+          }
+        }
+      }
+    },
+    "ui.credentials.loading" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "認証情報を確認中…"
+          }
+        }
+      }
+    },
+    "ui.credentials.password.placeholder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "パスワード"
+          }
+        }
+      }
+    },
+    "ui.credentials.save.start" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "保存して開始"
+          }
+        }
+      }
+    },
+    "ui.credentials.save.update" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "認証情報を更新"
+          }
+        }
+      }
+    },
+    "ui.credentials.swim.section" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SWIM API 認証"
+          }
+        }
+      }
+    },
+    "ui.credentials.title.settings" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "認証情報"
+          }
+        }
+      }
+    },
+    "ui.credentials.title.setup" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "セットアップ"
+          }
+        }
+      }
+    },
+    "ui.error.title" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "エラー"
+          }
+        }
+      }
+    },
+    "ui.message.source.checkwxMETAR" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX METAR"
+          }
+        }
+      }
+    },
+    "ui.message.source.checkwxTAF" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CheckWX TAF"
+          }
+        }
+      }
+    },
+    "ui.message.source.swim" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "SWIM ATIS"
+          }
+        }
+      }
+    },
+    "ui.request.airports.accessibilityHint" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "複数空港指定時はカンマまたは空白、改行で区切る"
+          }
+        }
+      }
+    },
+    "ui.request.airports.accessibilityLabel" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ICAO 空港コード"
+          }
+        }
+      }
+    },
+    "ui.request.airports.placeholder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "例: RJCH,RJTT,RJGG RJOO"
+          }
+        }
+      }
+    },
+    "ui.request.count.accessibilityHint" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1から50までの数字を入力"
+          }
+        }
+      }
+    },
+    "ui.request.count.accessibilityLabel" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1空港あたりの表示件数"
+          }
+        }
+      }
+    },
+    "ui.request.count.label" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "表示件数"
+          }
+        }
+      }
+    },
+    "ui.request.count.placeholder" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "1–50"
+          }
+        }
+      }
+    },
+    "ui.request.submit" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ATISを取得"
+          }
+        }
+      }
+    },
+    "ui.results.actions.label" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "結果の操作"
+          }
+        }
+      }
+    },
+    "ui.results.clear" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "結果をクリア"
+          }
+        }
+      }
+    },
+    "ui.results.clear.confirm" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "すべてクリア"
+          }
+        }
+      }
+    },
+    "ui.results.clear.confirmMessage" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "表示中のATISが画面から削除されます。この操作は取り消せません。"
+          }
+        }
+      }
+    },
+    "ui.results.clear.confirmTitle" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "取得結果をすべてクリアしますか？"
+          }
+        }
+      }
+    },
+    "ui.results.refresh" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "再取得"
+          }
+        }
+      }
+    },
+    "ui.settings.menu.accessibilityHint" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "外観、SWIM WebAPI の認証情報、CheckWX API キーを変更します"
+          }
+        }
+      }
+    },
+    "ui.settings.menu.label" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "設定"
+          }
+        }
+      }
+    },
+    "ui.share.accessibilityHint" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "共有方法または書き出し形式を選びます"
+          }
+        }
+      }
+    },
+    "ui.share.action" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "共有"
+          }
+        }
+      }
+    },
+    "ui.share.all.accessibilityHint" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "表示中のすべてのATISを共有または書き出します"
+          }
+        }
+      }
+    },
+    "ui.share.all.label" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "すべて共有"
+          }
+        }
+      }
+    },
+    "ui.share.copy" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "コピー"
+          }
+        }
+      }
+    },
+    "ui.share.file" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "ファイル共有"
+          }
+        }
+      }
+    },
+    "ui.share.file.csvPreview" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@.csv"
+          }
+        }
+      }
+    },
+    "ui.share.file.pdfPreview" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@.pdf"
+          }
+        }
+      }
+    },
+    "ui.share.file.txtPreview" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "%@.txt"
+          }
+        }
+      }
+    },
+    "ui.share.format.csv" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "CSV"
+          }
+        }
+      }
+    },
+    "ui.share.format.pdf" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "PDF"
+          }
+        }
+      }
+    },
+    "ui.share.format.txt" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "TXT"
+          }
+        }
+      }
+    },
+    "ui.share.print" : {
+      "localizations" : {
+        "ja" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "印刷"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.3"
+}

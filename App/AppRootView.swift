@@ -11,13 +11,13 @@ struct AppRootView: View {
                 model.prepare()
             }
             .alert(
-                "エラー",
+                "ui.error.title",
                 isPresented: Binding(
                     get: { model.errorMessage != nil },
                     set: { if !$0 { model.errorMessage = nil } }
                 )
             ) {
-                Button("OK", role: .cancel) {
+                Button("ui.action.ok", role: .cancel) {
                     model.errorMessage = nil
                 }
             } message: {
@@ -32,7 +32,7 @@ private struct AppContent: View {
     var body: some View {
         switch model.launchState {
         case .loading:
-            ProgressView("認証情報を確認中…")
+            ProgressView("ui.credentials.loading")
                 .controlSize(.large)
         case .requiresCredentials:
             CredentialsView(model: model, isInitialSetup: true)

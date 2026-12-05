@@ -131,12 +131,11 @@ struct ATISClient {
         do {
             return try JSONDecoder().decode(ATISResponse.self, from: data)
         } catch {
-            let contentType = response.value(forHTTPHeaderField: "Content-Type") ?? "不明"
+            let contentType = response.value(forHTTPHeaderField: "Content-Type") ?? String(localized: "error.response.unknown")
             let structure = responseStructure(in: data)
-            let responseURL = response.url?.absoluteString ?? "不明"
+            let responseURL = response.url?.absoluteString ?? String(localized: "error.response.unknown")
             throw ATISRequestError.invalidPayload(
-                "URL: \(responseURL)\nContent-Type: \(contentType)、\(data.count) bytes\n"
-                    + "\(decodingDetail(error))\n\(structure)"
+                String(format: String(localized: "error.response.details"), responseURL, contentType, data.count, decodingDetail(error), structure)
             )
         }
     }
@@ -146,42 +145,37 @@ struct ATISClient {
             let object = try? JSONSerialization.jsonObject(with: data),
             let dictionary = object as? [String: Any]
         else {
-            return "JSON構造: オブジェクトではありません"
+            return String(localized: "error.response.notObject")
         }
 
         let topKeys = dictionary.keys.sorted().joined(separator: ", ")
         let errorCodes = (dictionary["error_info"] as? [[String: Any]])?
             .compactMap { $0["error_code"] as? String }
-            .joined(separator: ", ") ?? "取得不能"
+            .joined(separator: ", ") ?? String(localized: "error.response.unavailable")
         let firstDataKeys = (dictionary["data"] as? [[String: Any]])?
             .first?
             .keys
             .sorted()
-            .joined(separator: ", ") ?? "なし"
+            .joined(separator: ", ") ?? String(localized: "error.response.none")
 
-        return """
-        トップレベルキー: \(topKeys)
-        error_code: \(errorCodes)
-        data[0]のキー: \(firstDataKeys)
-        認証Cookie: MSMSI/MSMAI取得済み
-        """
+        return String(format: String(localized: "error.response.structure"), topKeys, errorCodes, firstDataKeys)
     }
 
     private func decodingDetail(_ error: Error) -> String {
         let path: ([CodingKey]) -> String = { codingPath in
             let value = codingPath.map(\.stringValue).joined(separator: ".")
-            return value.isEmpty ? "ルート" : value
+            return value.isEmpty ? String(localized: "error.response.root") : value
         }
 
         switch error {
         case DecodingError.keyNotFound(let key, let context):
-            return "キー「\(key.stringValue)」がありません（\(path(context.codingPath))）。"
+            return String(format: String(localized: "error.response.keyMissing"), key.stringValue, path(context.codingPath))
         case DecodingError.valueNotFound(_, let context):
-            return "値がありません（\(path(context.codingPath))）。"
+            return String(format: String(localized: "error.response.valueMissing"), path(context.codingPath))
         case DecodingError.typeMismatch(_, let context):
-            return "値の型が異なります（\(path(context.codingPath))）。"
+            return String(format: String(localized: "error.response.typeMismatch"), path(context.codingPath))
         case DecodingError.dataCorrupted(let context):
-            return "JSONが破損しています（\(path(context.codingPath))）。"
+            return String(format: String(localized: "error.response.corruptedJSON"), path(context.codingPath))
         default:
             return error.localizedDescription
         }

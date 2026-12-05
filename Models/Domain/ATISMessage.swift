@@ -8,9 +8,9 @@ struct ATISMessage: Identifiable {
 
         var displayName: String {
             switch self {
-            case .swim: "SWIM ATIS"
-            case .checkWXMETAR: "CheckWX METAR"
-            case .checkWXTAF: "CheckWX TAF"
+            case .swim: String(localized: "ui.message.source.swim")
+            case .checkWXMETAR: String(localized: "ui.message.source.checkwxMETAR")
+            case .checkWXTAF: String(localized: "ui.message.source.checkwxTAF")
             }
         }
 

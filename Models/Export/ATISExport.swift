@@ -14,7 +14,7 @@ struct ATISExport {
     var plainText: String {
         var sections = [title]
         if let fetchedAt {
-            sections.append("取得日時: \(fetchedAt.formatted(date: .abbreviated, time: .shortened))")
+            sections.append(String(format: String(localized: "export.fetchedAt"), fetchedAt.formatted(date: .abbreviated, time: .shortened)))
         }
         sections.append(contentsOf: messages.map(\.rawText))
         return sections.joined(separator: "\n\n")

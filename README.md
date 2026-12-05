@@ -57,14 +57,14 @@ SWIMATIS は、指定した ICAO 空港コードの ATIS（Automatic Terminal In
 ### 使い方
 
 1. 初回起動時のセットアップ画面で、SWIM API の登録メールアドレスとパスワードを入力して保存します。
-2. 入力欄に ICAO 空港コードを入力します。カンマ（`,`）とスペースで区切って複数指定できます（例：`RJTT, RJAA, RJCH`）。入力内容は次回起動時に復元されます。
+2. 入力欄に ICAO 空港コードを入力します。カンマ（`,` または `、`）、スペース、改行、タブで区切って複数指定できます（例：`RJTT, RJAA, RJCH`）。入力内容は次回起動時に復元されます。
 3. 1 空港あたりの表示件数（1〜50）を数値で入力します。範囲外の値は最も近い有効値に補正されます。
 4. `ATISを取得` をタップして ATIS を取得します。
 5. 空港見出しで本文を開閉できます。各レポート・空港見出しの共有メニュー、またはツールバーの `すべて共有` から、共有や `ファイル共有`（TXT / CSV、iOS / iPadOS では PDF も）を選びます。
 6. CheckWX の METAR / TAF も確認する場合は、ツールバーの `設定` → `CheckWX API キー` で API キーを保存します。
 7. ツールバーのメニューから、結果の再取得・クリア、外観の変更、認証情報の更新ができます。
 
-存在しない空港コードや ATIS が無い空港は、SWIM がエラーコード `4` または `1` を返した場合にスキップされます。すべての空港で結果が得られない場合は、その旨が画面に表示されます。それ以外の取得エラーでは、表示中の結果をクリアしてエラーを表示します。
+存在しない空港コードや ATIS が無い空港は、SWIM がエラーコード `4` または `1` を返した場合に ATIS の対象から除外されます。すべての空港で結果が得られない場合は、その旨が画面に表示されます。ATIS の取得に失敗した場合は結果をクリアしてエラーを表示します。CheckWX の取得だけに失敗した場合は、取得できたレポートを表示したままエラーを通知します。
 
 先頭レポートに `CLOSE` 状態が含まれる場合、空港見出しに `CLOSE` と表示します。発行日時を解釈できない通常のレポートは `CLOSE` として扱いません。レポート本文はそのまま表示します。
 
@@ -146,7 +146,7 @@ Credentials are saved in the device Keychain and used with the SWIM login API. A
 6. To retrieve CheckWX METAR and TAF reports, save an API key from `Settings` → `CheckWX API Key` in the toolbar.
 7. Use the toolbar menus to refresh or clear results, change the appearance, or update stored credentials.
 
-Airports are skipped when SWIM returns error code `4` (unknown airport) or `1` (no ATIS data). If no airport returns data, the app shows an empty-state message. Other fetch errors clear the displayed results and show an error.
+ATIS is omitted for airports where SWIM returns error code `4` (unknown airport) or `1` (no ATIS data). If no reports are available, the app shows an empty-state message. A SWIM fetch failure clears the displayed results and shows an error. A CheckWX-only failure leaves any reports already retrieved visible and displays an error.
 
 The app shows `CLOSE` in an airport heading only when the first report contains the `CLOSE` status. A regular report without a recognizable issue time is not treated as closed. Report bodies are displayed unchanged.
 
@@ -195,19 +195,23 @@ SWIM (System Wide Information Management) is an information-sharing framework fo
 | Path | Responsibility |
 |---|---|
 | `SWIMATIS/App/SWIMATISApp.swift` | App entry point |
-| `SWIMATIS/App/ContentView.swift` | Launch flow, credential setup, and error alerts |
+| `SWIMATIS/App/AppRootView.swift` | Launch flow, credential setup, and app-wide error alerts |
 | `SWIMATIS/App/ATISAppModel.swift` | App state, input normalization, and request coordination |
 | `SWIMATIS/App/AppAppearance.swift` | System, light, and dark appearance options |
-| `SWIMATIS/Views/` | Request form, airport sections, report sharing, and credential screens |
+| `SWIMATIS/Localizable.xcstrings` | Japanese app interface and error messages |
+| `SWIMATIS/SWIMATIS-InfoPlist.xcstrings` | Japanese app name metadata |
+| `SWIMATIS/Views/` | Request form, ATIS and CheckWX airport sections, report sharing, and credential screens |
 | `SWIMATIS/Models/` | Response decoding, report metadata, export formats, credentials, and errors |
-| `SWIMATIS/Services/ATISClient.swift` | SWIM authentication and ATIS requests |
-| `SWIMATIS/Services/KeychainStore.swift` | Keychain-backed credential storage |
+| `SWIMATIS/Services/Network/ATISClient.swift` | SWIM authentication and ATIS requests |
+| `SWIMATIS/Services/Network/CheckWXClient.swift` | CheckWX METAR / TAF requests |
+| `SWIMATIS/Services/Security/KeychainStore.swift` | Keychain-backed SWIM credentials and CheckWX API key storage |
+| `SWIMATIS/Models/Export/ATISExport.swift` | TXT / CSV exports and iOS PDF generation |
 | `SWIMATIS/Assets.xcassets/` | App icon assets |
 | `SWIMATIS.xcodeproj/` | Xcode project and shared `SWIMATIS` scheme |
 | `docs/images/` | README screenshots |
 | `LICENSE` | MIT license |
 
-## Auther
+## Author
 halka
 - [halka](https://github.com/halka)
 - [rjch.jp](https://rjch.jp)

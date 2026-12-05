@@ -13,19 +13,19 @@ enum ATISRequestError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidRequest:
-            "リクエストを作成できませんでした。"
+            String(localized: "error.request.invalid")
         case .invalidResponse:
-            "サーバーから解釈できない応答を受信しました。"
+            String(localized: "error.response.invalid")
         case .invalidPayload(let detail):
-            "応答がAPI仕様と一致しません。\n\(detail)"
+            String(format: String(localized: "error.response.invalidPayload"), detail)
         case .authenticationFailed:
-            "SWIMへのログインに失敗しました。メールアドレスとパスワードを確認してください。"
+            String(localized: "error.swim.loginFailed")
         case .authenticationSessionMissing:
-            "ログイン応答から必要なセッション情報を取得できませんでした。"
+            String(localized: "error.swim.sessionMissing")
         case .authenticationExpired:
-            "SWIMの認証セッションが無効です。認証情報を確認して、もう一度お試しください。"
+            String(localized: "error.swim.sessionExpired")
         case .httpStatus(let status):
-            "通信に失敗しました（HTTP \(status)）。認証情報とネットワークを確認してください。"
+            String(format: String(localized: "error.http.status"), status)
         case .service(let code, let description):
             serviceMessage(code: code, description: description)
         }
@@ -34,19 +34,19 @@ enum ATISRequestError: LocalizedError {
     private func serviceMessage(code: String, description: String) -> String {
         switch code {
         case "2":
-            return "ICAO 空港コードが指定されていません。"
+            return String(localized: "error.swim.airportRequired")
         case "3":
-            return "取得件数が指定されていません。"
+            return String(localized: "error.swim.countRequired")
         case "4":
-            return "存在しない ICAO 空港コードです：\(description)"
+            return String(format: String(localized: "error.swim.airportUnknown"), description)
         case "5":
-            return "指定できる空港数の上限を超えています。"
+            return String(localized: "error.swim.airportLimitExceeded")
         case "6":
-            return "取得件数は 1〜50 で指定してください：\(description)"
+            return String(format: String(localized: "error.swim.countInvalid"), description)
         case "99":
-            return "SWIM サービスで予期しないエラーが発生しました。"
+            return String(localized: "error.swim.unexpected")
         default:
-            return "SWIM エラー \(code)：\(description)"
+            return String(format: String(localized: "error.swim.service"), code, description)
         }
     }
 }

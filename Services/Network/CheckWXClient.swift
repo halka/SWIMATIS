@@ -97,17 +97,17 @@ enum CheckWXRequestError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .invalidRequest:
-            "CheckWX のリクエストを作成できませんでした。"
+            String(localized: "error.checkwx.requestInvalid")
         case .invalidResponse:
-            "CheckWX から解釈できない応答を受信しました。"
+            String(localized: "error.checkwx.responseInvalid")
         case .invalidPayload:
-            "CheckWX の応答が API 仕様と一致しません。"
+            String(localized: "error.checkwx.payloadInvalid")
         case .authenticationFailed:
-            "CheckWX API キーが無効です。設定から確認してください。"
+            String(localized: "error.checkwx.keyInvalid")
         case .rateLimited:
-            "CheckWX API の利用上限に達しました。しばらくしてから再試行してください。"
+            String(localized: "error.checkwx.rateLimited")
         case .httpStatus(let status):
-            "CheckWX との通信に失敗しました（HTTP \(status)）。"
+            String(format: String(localized: "error.checkwx.httpStatus"), status)
         }
     }
 }

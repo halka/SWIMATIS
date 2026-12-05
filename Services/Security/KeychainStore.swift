@@ -115,6 +115,6 @@ struct KeychainError: LocalizedError {
     let status: OSStatus
 
     var errorDescription: String? {
-        "認証情報を安全に保存できませんでした（\(status)）。"
+        String(format: String(localized: "error.keychain.save"), status)
     }
 }

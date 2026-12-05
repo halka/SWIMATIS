@@ -7,7 +7,7 @@ struct ATISRequestSection: View {
     var body: some View {
         Section {
             TextField(
-                "Example: RJCH,RJTT,RJGG RJOO",
+                "ui.request.airports.placeholder",
                 text: $model.locationsText,
                 axis: .vertical
             )
@@ -15,30 +15,25 @@ struct ATISRequestSection: View {
             .atisCodeInputBehavior()
             .submitLabel(.search)
             .onSubmit(requestATIS)
-            .accessibilityLabel("ICAO 空港コード")
-            .accessibilityHint("複数空港指定時はカンマまたは空白、改行で区切る")
+            .accessibilityLabel("ui.request.airports.accessibilityLabel")
+            .accessibilityHint("ui.request.airports.accessibilityHint")
             
-            LabeledContent("表示件数") {
-                TextField("1–50", value: $model.requestedDisplayCount, format: .number)
+            LabeledContent("ui.request.count.label") {
+                TextField("ui.request.count.placeholder", value: $model.requestedDisplayCount, format: .number)
                     .multilineTextAlignment(.trailing)
                     .monospacedDigit()
                     .frame(width: 64)
                     .displayCountInputBehavior()
-                    .accessibilityLabel("1空港あたりの表示件数")
-                    .accessibilityHint("1から50までの数字を入力")
+                    .accessibilityLabel("ui.request.count.accessibilityLabel")
+                    .accessibilityHint("ui.request.count.accessibilityHint")
             }
             Button(action: requestATIS) {
-                Text("ATISを取得")
+                Text("ui.request.submit")
                     .frame(maxWidth: .infinity)
             }
             .buttonStyle(.glassProminent)
             .disabled(model.isLoading || model.normalizedLocations.isEmpty)
         }
-//        } header: {
-//            Text("4文字のICAO空港コードを入力。")
-//        } footer: {
-//            Text("複数空港指定時はカンマまたは空白を挟むこと。")
-//        }
     }
 
     private func requestATIS() {

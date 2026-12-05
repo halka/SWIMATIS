@@ -20,6 +20,7 @@ final class ATISAppModel {
     }
     var displayCount = 5
     var messages: [ATISMessage] = []
+    var checkWXMessages: [ATISMessage] = []
     var resultLocationOrder: [String] = []
     var lastFetchedAt: Date?
     var hasRequested = false
@@ -51,7 +52,7 @@ final class ATISAppModel {
     func saveCheckWXAPIKey(_ value: String) -> Bool {
         let apiKey = value.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !apiKey.isEmpty else {
-            errorMessage = "CheckWX API キーを入力してください。"
+            errorMessage = String(localized: "error.checkwx.key.required")
             return false
         }
 
@@ -84,7 +85,7 @@ final class ATISAppModel {
             password: password
         )
         guard !value.userID.isEmpty, !value.password.isEmpty else {
-            errorMessage = "登録メールアドレスとパスワードを入力してください。"
+            errorMessage = String(localized: "error.credentials.required")
             return false
         }
 
@@ -108,7 +109,7 @@ final class ATISAppModel {
 
         let locations = normalizedLocations
         guard !locations.isEmpty else {
-            errorMessage = "ICAO 空港コードを1件以上入力してください。"
+            errorMessage = String(localized: "error.request.airportRequired")
             return
         }
 
@@ -118,6 +119,7 @@ final class ATISAppModel {
 
         do {
             var fetchedMessages: [ATISMessage] = []
+            var fetchedCheckWXMessages: [ATISMessage] = []
             var fetchedLocations: [String] = []
             var checkWXError: Error?
 
@@ -142,7 +144,7 @@ final class ATISAppModel {
                     )
 
                     guard let result = response.errorInfo.first else {
-                        throw ATISRequestError.invalidPayload("error_info が空です。")
+                        throw ATISRequestError.invalidPayload(String(localized: "error.response.errorInfoMissing"))
                     }
 
                     switch result.errorCode {
@@ -172,7 +174,10 @@ final class ATISAppModel {
                 }
 
                 let checkWXResult = await checkWXMessages(for: requestedLocation)
-                append(checkWXResult.messages)
+                fetchedCheckWXMessages.append(contentsOf: checkWXResult.messages)
+                for message in checkWXResult.messages where !fetchedLocations.contains(message.airport) {
+                    fetchedLocations.append(message.airport)
+                }
                 if let error = checkWXResult.error {
                     if error is CancellationError {
                         throw error
@@ -190,6 +195,7 @@ final class ATISAppModel {
             lastFetchedAt = Date()
             resultLocationOrder = fetchedLocations
             messages = fetchedMessages
+            checkWXMessages = fetchedCheckWXMessages
             if let checkWXError {
                 errorMessage = checkWXError.localizedDescription
             }
@@ -209,6 +215,7 @@ final class ATISAppModel {
 
     private func clearFetchedResults() {
         messages = []
+        checkWXMessages = []
         resultLocationOrder = []
         lastFetchedAt = nil
     }

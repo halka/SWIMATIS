@@ -6,7 +6,7 @@ struct ATISLoadingSection: View {
             HStack(spacing: 12) {
                 ProgressView()
                     .controlSize(.regular)
-                Text("ATISを取得中…")
+                Text("ui.atis.loading")
             }
             .frame(maxWidth: .infinity, alignment: .center)
             .padding(.vertical, 12)
@@ -21,12 +21,12 @@ struct ATISEmptySection: View {
     var body: some View {
         Section {
             ContentUnavailableView(
-                hasRequested ? "ATIS Not Found" : "Retrieve ATIS",
+                hasRequested ? "ui.atis.empty.title.requested" : "ui.atis.empty.title.initial",
                 systemImage: hasRequested ? "antenna.radiowaves.left.and.right.slash" : "airplane.circle",
                 description: Text(
                     hasRequested
-                        ? "No ATIS is currently available for the requested airports."
-                        : "Enter one or more four-letter ICAO airport codes."
+                        ? "ui.atis.empty.message.requested"
+                        : "ui.atis.empty.message.initial"
                 )
             )
         }

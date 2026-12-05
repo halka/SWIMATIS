@@ -10,17 +10,23 @@ struct ATISHomeView: View {
 
     private var groupedMessages: [(airport: String, messages: [ATISMessage])] {
         let messagesByAirport = Dictionary(grouping: model.messages, by: \.airport)
-        return model.resultLocationOrder.map { airport in
-            (
-                airport: airport,
-                messages: messagesByAirport[airport] ?? []
-            )
+        return model.resultLocationOrder.compactMap { airport in
+            guard let messages = messagesByAirport[airport], !messages.isEmpty else { return nil }
+            return (airport: airport, messages: messages)
+        }
+    }
+
+    private var checkWXGroups: [(airport: String, messages: [ATISMessage])] {
+        let messagesByAirport = Dictionary(grouping: model.checkWXMessages, by: \.airport)
+        return model.resultLocationOrder.compactMap { airport in
+            guard let messages = messagesByAirport[airport], !messages.isEmpty else { return nil }
+            return (airport: airport, messages: messages)
         }
     }
 
     private var allResultsExport: ATISExport {
         ATISExport(
-            title: "ATIS取得結果",
+            title: String(localized: "export.results.title"),
             messages: model.messages,
             fetchedAt: model.lastFetchedAt
         )
@@ -36,7 +42,7 @@ struct ATISHomeView: View {
 
                 if model.isLoading {
                     ATISLoadingSection()
-                } else if model.messages.isEmpty {
+                } else if model.messages.isEmpty && model.checkWXMessages.isEmpty {
                     ATISEmptySection(hasRequested: model.hasRequested)
                 } else {
                     ForEach(groupedMessages, id: \.airport) { group in
@@ -45,6 +51,10 @@ struct ATISHomeView: View {
                             messages: group.messages,
                             fetchedAt: model.lastFetchedAt
                         )
+                    }
+
+                    ForEach(checkWXGroups, id: \.airport) { group in
+                        CheckWXAirportSection(airport: group.airport, messages: group.messages)
                     }
                 }
             }
@@ -58,32 +68,32 @@ struct ATISHomeView: View {
             .onTapGesture {
                 isLocationFieldFocused = false
             }
-            .navigationSubtitle("SWIM ATIS Request Service")
+            .navigationSubtitle("ui.app.subtitle")
             .toolbar {
                 ToolbarItemGroup(placement: .primaryAction) {
                     if !model.messages.isEmpty {
                         Menu {
                             ATISShareMenu(export: allResultsExport)
                         } label: {
-                            Label("すべて共有", systemImage: "square.and.arrow.up")
+                            Label("ui.share.all.label", systemImage: "square.and.arrow.up")
                         }
-                        .accessibilityHint("表示中のすべてのATISを共有または書き出します")
+                        .accessibilityHint("ui.share.all.accessibilityHint")
 
                         Menu {
-                            Button("再取得", systemImage: "arrow.clockwise") {
+                            Button("ui.results.refresh", systemImage: "arrow.clockwise") {
                                 Task { await model.fetch() }
                             }
 
-                            Button("結果をクリア", systemImage: "trash", role: .destructive) {
+                            Button("ui.results.clear", systemImage: "trash", role: .destructive) {
                                 isShowingClearConfirmation = true
                             }
                         } label: {
-                            Label("結果の操作", systemImage: "ellipsis")
+                            Label("ui.results.actions.label", systemImage: "ellipsis")
                         }
                     }
 
-                    Menu("設定", systemImage: "ellipsis.circle") {
-                        Picker("外観", selection: $appearance) {
+                    Menu("ui.settings.menu.label", systemImage: "ellipsis.circle") {
+                        Picker("ui.appearance.label", selection: $appearance) {
                             ForEach(AppAppearance.allCases) { option in
                                 Label(option.title, systemImage: option.systemImage)
                                     .tag(option)
@@ -92,29 +102,29 @@ struct ATISHomeView: View {
 
                         Divider()
 
-                        Button("認証情報", systemImage: "person.badge.key") {
+                        Button("ui.credentials.title.settings", systemImage: "person.badge.key") {
                             isShowingCredentials = true
                         }
 
-                        Button("CheckWX API キー", systemImage: "key") {
+                        Button("ui.checkwx.key.section", systemImage: "key") {
                             isShowingCheckWXSettings = true
                         }
                     }
-                    .accessibilityHint("外観、SWIM WebAPI の認証情報、CheckWX API キーを変更します")
+                    .accessibilityHint("ui.settings.menu.accessibilityHint")
                 }
             }
             .preferredColorScheme(appearance.colorScheme)
             .confirmationDialog(
-                "取得結果をすべてクリアしますか？",
+                "ui.results.clear.confirmTitle",
                 isPresented: $isShowingClearConfirmation,
                 titleVisibility: .visible
             ) {
-                Button("すべてクリア", role: .destructive) {
+                Button("ui.results.clear.confirm", role: .destructive) {
                     model.clearResults()
                 }
-                Button("キャンセル", role: .cancel) {}
+                Button("ui.action.cancel", role: .cancel) {}
             } message: {
-                Text("表示中のATISが画面から削除されます。この操作は取り消せません。")
+                Text("ui.results.clear.confirmMessage")
             }
             .sheet(isPresented: $isShowingCredentials) {
                 CredentialsView(model: model, isInitialSetup: false)

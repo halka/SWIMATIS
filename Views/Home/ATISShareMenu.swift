@@ -5,40 +5,40 @@ struct ATISShareMenu: View {
 
     var body: some View {
         ShareLink(
-            "共有",
+            "ui.share.action",
             item: export.plainText,
             subject: Text(export.title)
         )
 #if os(iOS)
-        Button("コピー", systemImage: "doc.on.doc") {
+        Button("ui.share.copy", systemImage: "doc.on.doc") {
             UIPasteboard.general.string = export.plainText
         }
 #endif
 
 
 
-        Menu("ファイル共有", systemImage: "doc.badge.arrow.up") {
+        Menu("ui.share.file", systemImage: "doc.badge.arrow.up") {
             ShareLink(
-                "TXT",
+                "ui.share.format.txt",
                 item: ATISTextFile(export: export),
-                preview: SharePreview("\(export.title).txt", icon: Image(systemName: "doc.plaintext"))
+                preview: SharePreview(String(format: String(localized: "ui.share.file.txtPreview"), export.title), icon: Image(systemName: "doc.plaintext"))
             )
             ShareLink(
-                "CSV",
+                "ui.share.format.csv",
                 item: ATISCSVFile(export: export),
-                preview: SharePreview("\(export.title).csv", icon: Image(systemName: "tablecells"))
+                preview: SharePreview(String(format: String(localized: "ui.share.file.csvPreview"), export.title), icon: Image(systemName: "tablecells"))
             )
 #if os(iOS)
             ShareLink(
-                "PDF",
+                "ui.share.format.pdf",
                 item: ATISPDFFile(export: export),
-                preview: SharePreview("\(export.title).pdf", icon: Image(systemName: "doc.richtext"))
+                preview: SharePreview(String(format: String(localized: "ui.share.file.pdfPreview"), export.title), icon: Image(systemName: "doc.richtext"))
             )
 #endif
         }
 
 #if os(iOS)
-        Button("印刷", systemImage: "printer") {
+        Button("ui.share.print", systemImage: "printer") {
             printATIS()
         }
 #endif

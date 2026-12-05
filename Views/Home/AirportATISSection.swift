@@ -8,7 +8,7 @@ struct AirportATISSection: View {
     @State private var isExpanded = true
 
     private var export: ATISExport {
-        ATISExport(title: "\(airport) ATIS", messages: messages, fetchedAt: fetchedAt)
+        ATISExport(title: String(format: String(localized: "export.atis.title"), airport), messages: messages, fetchedAt: fetchedAt)
     }
 
     private var firstMessage: ATISMessage? {
@@ -40,7 +40,7 @@ struct AirportATISSection: View {
                         .font(firstMessage?.source.reportName == nil ? .largeTitle.weight(.bold).monospaced() : .title2.weight(.bold).monospaced())
                         .foregroundStyle(.tint)
                         .frame(minWidth: 44, minHeight: 44)
-                        .accessibilityLabel(firstMessage?.source.displayName ?? "ATIS情報コード")
+                        .accessibilityLabel(firstMessage?.source.displayName ?? String(localized: "ui.atis.informationCode.accessibilityLabel"))
                         .accessibilityValue(informationCode)
 
                     VStack(alignment: .leading, spacing: 2) {
@@ -57,12 +57,12 @@ struct AirportATISSection: View {
 
                         if let fetchedAt {
                             Text(
-                                "\(messages.count)件・\(fetchedAt.formatted(date: .abbreviated, time: .shortened)) 取得"
+                                String(format: String(localized: "ui.atis.count.fetchedAt"), messages.count, fetchedAt.formatted(date: .abbreviated, time: .shortened))
                             )
                             .font(.caption)
                             .foregroundStyle(.secondary)
                         } else {
-                            Text("\(messages.count)件")
+                            Text(String(format: String(localized: "ui.atis.count"), messages.count))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -73,12 +73,12 @@ struct AirportATISSection: View {
                     Menu {
                         ATISShareMenu(export: export)
                     } label: {
-                        Label("共有", systemImage: "square.and.arrow.up")
+                        Label("ui.share.action", systemImage: "square.and.arrow.up")
                             .font(.title2)
                             .labelStyle(.iconOnly)
                             .frame(minWidth: 44, minHeight: 44)
                     }
-                    .accessibilityLabel("\(airport)のATISを共有")
+                    .accessibilityLabel(String(format: String(localized: "ui.atis.share.airport.accessibilityLabel"), airport))
                 }
                 .padding(.vertical, 1)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -88,7 +88,7 @@ struct AirportATISSection: View {
             .animation(.snappy, value: isExpanded)
             .listRowSeparator(.hidden)
             .listRowInsets(EdgeInsets(top: 5, leading: 16, bottom: 5, trailing: 16))
-            .accessibilityHint(isExpanded ? "タップして情報を閉じます" : "タップして情報を表示します")
+            .accessibilityHint(isExpanded ? String(localized: "ui.atis.disclosure.collapseHint") : String(localized: "ui.atis.disclosure.expandHint"))
         }
     }
 
@@ -100,7 +100,7 @@ private struct ATISMessageRow: View {
 
     private var export: ATISExport {
         ATISExport(
-            title: "\(message.airport) WEATHER",
+            title: String(format: String(localized: "export.weather.title"), message.airport),
             messages: [message],
             fetchedAt: fetchedAt
         )
@@ -124,15 +124,15 @@ private struct ATISMessageRow: View {
                 Menu {
                     ATISShareMenu(export: export)
                 } label: {
-                    Label("共有", systemImage: "square.and.arrow.up")
+                    Label("ui.share.action", systemImage: "square.and.arrow.up")
                         .font(.title3)
                         .labelStyle(.iconOnly)
                         .frame(minWidth: 44, minHeight: 44)
                         .contentShape(Rectangle())
                 }
                 .controlSize(.regular)
-                .accessibilityLabel("\(message.airport)のこのATISを共有")
-                .accessibilityHint("共有方法または書き出し形式を選びます")
+                .accessibilityLabel(String(format: String(localized: "ui.atis.share.message.accessibilityLabel"), message.airport))
+                .accessibilityHint("ui.share.accessibilityHint")
             }
         }
         .padding(.vertical, 6)

@@ -19,27 +19,27 @@ struct CredentialsView: View {
         NavigationStack {
             Form {
                 Section {
-                    TextField("登録メールアドレス", text: $userID)
+                    TextField("ui.credentials.email.placeholder", text: $userID)
                         .focused($focusedField, equals: .userID)
                         .textContentType(.username)
                         .credentialInputBehavior()
 
-                    SecureField("パスワード", text: $password)
+                    SecureField("ui.credentials.password.placeholder", text: $password)
                         .focused($focusedField, equals: .password)
 
                         .textContentType(.password)
                         .submitLabel(.done)
                         .onSubmit(saveCredentials)
                 } header: {
-                    Text("SWIM API 認証")
+                    Text("ui.credentials.swim.section")
                 } footer: {
-                    Text("認証情報はこの端末の Keychain にのみ保存されます。")
+                    Text("ui.credentials.keychain.note")
                 }
 
                 Section {
                     Button(action: saveCredentials) {
                         Text(
-                            isInitialSetup ? "保存して開始" : "認証情報を更新"
+                            isInitialSetup ? "ui.credentials.save.start" : "ui.credentials.save.update"
                         )
                         .frame(maxWidth: .infinity)
                     }
@@ -51,14 +51,14 @@ struct CredentialsView: View {
             .onTapGesture {
                 focusedField = nil
             }
-            .navigationTitle(isInitialSetup ? "セットアップ" : "認証情報")
+            .navigationTitle(isInitialSetup ? "ui.credentials.title.setup" : "ui.credentials.title.settings")
 #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
 #endif
             .toolbar {
                 if !isInitialSetup {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("キャンセル") {
+                        Button("ui.action.cancel") {
                             dismiss()
                         }
                     }
