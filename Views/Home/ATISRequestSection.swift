@@ -20,7 +20,7 @@ struct ATISRequestSection: View {
             
             LabeledContent("ui.request.count.label") {
                 TextField("ui.request.count.placeholder", value: $model.requestedDisplayCount, format: .number)
-                    .multilineTextAlignment(.trailing)
+                    .multilineTextAlignment(.leading)
                     .monospacedDigit()
                     .frame(width: 64)
                     .displayCountInputBehavior()

@@ -26,7 +26,7 @@ A SwiftUI app for retrieving, viewing, sharing, and exporting SWIM ATIS reports 
 
 ### 概要
 
-SWIMATIS は、指定した ICAO 空港コードの ATIS（Automatic Terminal Information Service）を SWIM Web API から取得し、空港ごとに整理して表示する SwiftUI アプリケーションです。SWIM Web API の利用資格を持つ利用者が、必要な ATIS を短時間で確認できるようにすることを目的としています。
+SWIMATIS は、指定した ICAO 空港コードの ATIS（Automatic Terminal Information Service）を SWIM Web API から取得し、空港ごとに整理して表示する SwiftUI アプリケーションです。SWIM Web API の利用資格を持つ利用者が、必要な ATIS を短時間で確認できるようにすることを目的としています。アプリのユーザーインターフェイスとエラーメッセージは日本語です。
 
 認証情報は端末の Keychain に保存され、SWIM のログイン API で使用されます。ATIS の取得には、ログインで得たセッション Cookie を使用します。任意で保存した CheckWX API キーも Keychain に保存し、設定後は SWIM の状態にかかわらず、各空港の最新 METAR と TAF を取得します。
 
@@ -108,7 +108,7 @@ SWIM（System Wide Information Management）は、国土交通省航空局が管
 
 ### Overview
 
-SWIMATIS is a SwiftUI application that retrieves ATIS (Automatic Terminal Information Service) reports from the SWIM Web API for the ICAO airport codes you specify and presents them grouped by airport. It is intended for users who hold valid SWIM Web API access and need quick operational access to ATIS data.
+SWIMATIS is a SwiftUI application that retrieves ATIS (Automatic Terminal Information Service) reports from the SWIM Web API for the ICAO airport codes you specify and presents them grouped by airport. It is intended for users who hold valid SWIM Web API access and need quick operational access to ATIS data. The app interface and error messages are currently in Japanese; this English section documents the app in English.
 
 Credentials are saved in the device Keychain and used with the SWIM login API. ATIS requests use the session cookies returned by that login. An optional CheckWX API key is also stored in the Keychain; once configured, it retrieves the latest METAR and TAF for every requested airport regardless of the SWIM result.
 

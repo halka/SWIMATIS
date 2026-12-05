@@ -139,7 +139,7 @@ final class ATISAppModel {
                 do {
                     let response = try await client.fetch(
                         locations: [requestedLocation],
-                        displayCount: displayCount,
+                        displayCount: requestedDisplayCount,
                         credentials: credentials
                     )
 

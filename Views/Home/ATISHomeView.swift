@@ -5,6 +5,7 @@ struct ATISHomeView: View {
     @State private var isShowingCredentials = false
     @State private var isShowingCheckWXSettings = false
     @State private var isShowingClearConfirmation = false
+    @State private var selectedResultsTab = ResultsTab.atis
     @AppStorage("appAppearance") private var appearance: AppAppearance = .system
     @FocusState private var isLocationFieldFocused: Bool
 
@@ -40,22 +41,47 @@ struct ATISHomeView: View {
                     isLocationFieldFocused: $isLocationFieldFocused
                 )
 
-                if model.isLoading {
-                    ATISLoadingSection()
-                } else if model.messages.isEmpty && model.checkWXMessages.isEmpty {
-                    ATISEmptySection(hasRequested: model.hasRequested)
-                } else {
-                    ForEach(groupedMessages, id: \.airport) { group in
-                        AirportATISSection(
-                            airport: group.airport,
-                            messages: group.messages,
-                            fetchedAt: model.lastFetchedAt
-                        )
+                if model.hasRequested || model.isLoading {
+                    Section {
+                        Picker("Results", selection: $selectedResultsTab) {
+                            Text("ATIS").tag(ResultsTab.atis)
+                            Text("METAR / TAF").tag(ResultsTab.weather)
+                        }
+                        .pickerStyle(.segmented)
+                        .listRowSeparator(.hidden)
                     }
 
-                    ForEach(checkWXGroups, id: \.airport) { group in
-                        CheckWXAirportSection(airport: group.airport, messages: group.messages)
+                    if model.isLoading {
+                        ATISLoadingSection()
+                    } else if selectedResultsTab == .atis {
+                        if groupedMessages.isEmpty {
+                            ContentUnavailableView(
+                                "No ATIS",
+                                systemImage: "antenna.radiowaves.left.and.right.slash",
+                                description: Text("No ATIS is currently available for the requested airports.")
+                            )
+                        } else {
+                            ForEach(groupedMessages, id: \.airport) { group in
+                                AirportATISSection(
+                                    airport: group.airport,
+                                    messages: group.messages,
+                                    fetchedAt: model.lastFetchedAt
+                                )
+                            }
+                        }
+                    } else if checkWXGroups.isEmpty {
+                        ContentUnavailableView(
+                            "No METAR / TAF",
+                            systemImage: "cloud.sun",
+                            description: Text("No CheckWX weather reports are available for the requested airports.")
+                        )
+                    } else {
+                        ForEach(checkWXGroups, id: \.airport) { group in
+                            CheckWXAirportSection(airport: group.airport, messages: group.messages)
+                        }
                     }
+                } else {
+                    ATISEmptySection(hasRequested: false)
                 }
             }
             .listStyle(.inset)
@@ -78,7 +104,9 @@ struct ATISHomeView: View {
                             Label("ui.share.all.label", systemImage: "square.and.arrow.up")
                         }
                         .accessibilityHint("ui.share.all.accessibilityHint")
+                    }
 
+                    if !model.messages.isEmpty || !model.checkWXMessages.isEmpty {
                         Menu {
                             Button("ui.results.refresh", systemImage: "arrow.clockwise") {
                                 Task { await model.fetch() }
@@ -134,4 +162,9 @@ struct ATISHomeView: View {
             }
         }
     }
+}
+
+private enum ResultsTab {
+    case atis
+    case weather
 }

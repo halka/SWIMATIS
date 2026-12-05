@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "ja",
   "strings" : {
+    "ATIS" : {
+
+    },
     "error.checkwx.httpStatus" : {
       "localizations" : {
         "ja" : {
@@ -400,6 +403,24 @@
           }
         }
       }
+    },
+    "METAR / TAF" : {
+
+    },
+    "No ATIS" : {
+
+    },
+    "No ATIS is currently available for the requested airports." : {
+
+    },
+    "No CheckWX weather reports are available for the requested airports." : {
+
+    },
+    "No METAR / TAF" : {
+
+    },
+    "Results" : {
+
     },
     "ui.action.cancel" : {
       "localizations" : {
